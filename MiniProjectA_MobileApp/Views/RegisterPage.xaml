@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniProjectA_MobileApp.Views.RegisterPage"
+             xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             xmlns:m="clr-namespace:UraniumUI.Icons.MaterialIcons;assembly=UraniumUI.Icons.MaterialIcons"
+             xmlns:viewmodel="clr-namespace:MiniProjectA_MobileApp.ViewModels"
+             x:DataType="viewmodel:RegisterPageViewModel"
+             FlyoutItem.IsVisible="False"
+             Shell.FlyoutBehavior="Disabled"
+             Title="RegisterPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20" VerticalOptions="Center">
+
+            <Label Text="Register"
+                   FontSize="Medium" FontAttributes="Bold" HorizontalOptions="Center" TextColor="Black" />
+
+            <Label Text="Create a mew Account"
+                   FontSize="14" HorizontalOptions="Center" TextColor="Gray" />
+            
+            <!--Email Field-->
+            <!--<material:TextField x:Name="EmailField" Text="{Binding Email}" Title="E-mail" Keyboard="Email" HeightRequest="56" WidthRequest="300" />-->
+            <material:TextField Text="{Binding Email}" Title="Email" BorderColor="{StaticResource Primary}" TextColor="Black"  Icon="{FontImageSource FontFamily=MaterialRegular, Glyph={x:Static m:MaterialRegular.Email}}"  WidthRequest="300"/>
+
+            <!--Name Field-->
+            <!--<material:TextField x:Name="NameField" Text="{Binding Name}" Title="Name" WidthRequest="300" />-->
+            <material:TextField Text="{Binding Name}" Title="Name" BorderColor="{StaticResource Primary}" TextColor="Black"  Icon="{FontImageSource FontFamily=MaterialRegular, Glyph={x:Static m:MaterialRegular.Verified_user}}"  WidthRequest="300"/>
+            <!--Address Field-->
+            <!--<material:TextField x:Name="AddressField" Text="{Binding Address}" Title="Address" WidthRequest="300"/>-->
+            <material:TextField Text="{Binding Address}" Title="Address" BorderColor="{StaticResource Primary}" TextColor="Black"  Icon="{FontImageSource FontFamily=MaterialRegular, Glyph={x:Static m:MaterialRegular.Add_location}}"  WidthRequest="300"/>
+            <!--PhoneNumber Field-->
+            <!--<material:TextField x:Name="NumberField" Text="{Binding Phonenumber}" Title="PhoneNumber" WidthRequest="300" />-->
+            <material:TextField Text="{Binding Phonenumber}" Title="PhoneNumber" BorderColor="{StaticResource Primary}" TextColor="Black"  Icon="{FontImageSource FontFamily=MaterialRegular, Glyph={x:Static m:MaterialRegular.Phone}}"  WidthRequest="300"/>
+            <!--Password Field-->
+            <material:TextField Title="Password" Text="{Binding Password}" IsPassword="True" WidthRequest="300">
+                <material:TextField.Attachments>
+                    <material:TextFieldPasswordShowHideAttachment />
+                </material:TextField.Attachments>
+            </material:TextField>
+            
+            <!--Confirm Password Field-->
+            <material:TextField Title="Confirm Password" Text="{Binding Confirmpassword}" IsPassword="True" WidthRequest="300">
+                <material:TextField.Attachments>
+                    <material:TextFieldPasswordShowHideAttachment />
+                </material:TextField.Attachments>
+            </material:TextField>
+            
+            <!--Create Account Button-->
+            <!--<Button Text="Create Account" Command="{Binding SignUpCommand}" BackgroundColor="#007AFF" TextColor="White" CornerRadius="8" HeightRequest="48" WidthRequest="300" />-->
+            <Button Command="{Binding SignUpCommand}" x:Name="registerButton" Text="Create Account" BackgroundColor="#007AFF" HeightRequest="48" FontSize="16"  CornerRadius="8" WidthRequest="300" />
+            <!--Already have an Account-->
+            <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                <Label Text="Already have an Account?" FontSize="14" TextColor="Gray" Margin="10,10,0,10" VerticalOptions="Center" />
+
+                <Button Text="Log In" Clicked="onloginclicked" FontSize="14" BackgroundColor="Transparent" TextColor="SkyBlue" Margin="0,10,0,10" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

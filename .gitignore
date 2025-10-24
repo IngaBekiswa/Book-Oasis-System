@@ -1,0 +1,16 @@
+# .NET / MAUI build outputs
+bin/
+obj/
+*.user
+*.suo
+*.apk
+*.aab
+*.vs/
+*.DS_Store
+
+# Rider / JetBrains
+.idea/
+*.iml
+
+# Visual Studio Code
+.vscode/

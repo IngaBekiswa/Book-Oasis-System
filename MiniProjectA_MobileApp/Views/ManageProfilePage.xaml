@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniProjectA_MobileApp.Views.ManageProfilePage"
+             xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             xmlns:m="clr-namespace:UraniumUI.Icons.MaterialIcons;assembly=UraniumUI.Icons.MaterialIcons"
+             Title="ManageProfilePage">
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15" >
+            <Label Text="Profile Information" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Border Stroke="Gray" StrokeThickness="1" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Padding="15" Spacing="10" HorizontalOptions="Center" >
+                    
+                    <material:TextField x:Name="name" Text="{Binding Name}" Title="Name" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"  Icon="{FontImageSource FontFamily=MaterialRegular, Glyph={x:Static m:MaterialRegular.Verified_user}}"  WidthRequest="300"/>
+                    
+
+                    <material:TextField x:Name="address" Text="{Binding Address}" Title="Address" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"  Icon="{FontImageSource FontFamily=MaterialRegular, Glyph={x:Static m:MaterialRegular.Edit_location}}"  WidthRequest="300"/>
+                   
+
+                    <material:TextField x:Name="phonenumber" Text="{Binding PhoneNumber}" Title="Phone Number" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"  Icon="{FontImageSource FontFamily=MaterialRegular, Glyph={x:Static m:MaterialRegular.Phone}}"  WidthRequest="300"/>
+                   
+
+                    <material:TextField x:Name="email" Text="{Binding Email}" Title="Email" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"  Icon="{FontImageSource FontFamily=MaterialRegular, Glyph={x:Static m:MaterialRegular.Email}}"  WidthRequest="300"/>
+                 
+
+                    <material:TextField x:Name="password" Text="{Binding Password}" Title="Password" IsPassword="True"  WidthRequest="300">
+                        <material:TextField.Attachments>
+                            <material:TextFieldPasswordShowHideAttachment />
+                        </material:TextField.Attachments>
+                    </material:TextField>
+             
+
+                    <material:TextField x:Name="membershipid" Text="{Binding MemberShipId}" Title="MemberShipId" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"  Icon="{FontImageSource FontFamily=MaterialRegular, Glyph={x:Static m:MaterialRegular.Person}}"  WidthRequest="300"/>
+                    
+
+                    <HorizontalStackLayout Spacing="150">
+                        <Button  Clicked="OnUpdateClicked" Text="Update" FontAttributes="Bold" BackgroundColor="SkyBlue" ></Button>
+                        <Button Text="Cancel" Clicked="OnCancelClicked" FontAttributes="Bold" BackgroundColor="SkyBlue" ></Button>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

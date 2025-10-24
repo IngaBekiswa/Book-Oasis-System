@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MiniProjectA_MobileApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MiniProjectA_MobileApp"
+    xmlns:views="clr-namespace:MiniProjectA_MobileApp.Views"
+    xmlns:viewmodel="clr-namespace:MiniProjectA_MobileApp.ViewModels"
+    Shell.TabBarIsVisible="False"
+    FlyoutBehavior="Flyout"
+    FlyoutWidth="700"
+    Title="MiniProjectA_MobileApp">
+
+    <ShellContent
+    Title="Login"
+       ContentTemplate="{DataTemplate views:LoginPage}"
+       Route="LoginPage" 
+        FlyoutItemIsVisible="true"/>
+  
+        <!--Route="MainPage" />-->
+    
+    <!--sidebar-->
+    <FlyoutItem Route="HomePage" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Home" Icon="home.png" ContentTemplate="{DataTemplate views:HomePage}"></ShellContent>
+        <ShellContent Title="Manage Profile" Icon="manageprofile.jpg" ContentTemplate="{DataTemplate views:ManageProfilePage}"></ShellContent>
+        <ShellContent Title="View Books" Icon="viewbooks.png" ContentTemplate="{DataTemplate views:ViewBooksPage}"></ShellContent>
+        <ShellContent Title="View Reservations" Icon="viewreservations.png" ContentTemplate="{DataTemplate views:ViewReservationsPage}"></ShellContent>
+        <ShellContent Title="View Loans" Icon="viewloans.png" ContentTemplate="{DataTemplate views:ViewLoansPage}"></ShellContent>
+        <ShellContent Title="View Fines" Icon="viewfines.png" ContentTemplate="{DataTemplate views:ViewFinesPage}"></ShellContent>
+    </FlyoutItem>
+
+    <Shell.FlyoutFooter>
+        <StackLayout>
+            <Button Command="{Binding LogoutCommand}" BackgroundColor="IndianRed" Text="Logout" TextColor="White" FontAttributes="Bold" FontSize="18"></Button>
+        </StackLayout>
+       
+    </Shell.FlyoutFooter>
+
+</Shell>

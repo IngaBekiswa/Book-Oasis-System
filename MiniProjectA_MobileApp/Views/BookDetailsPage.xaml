@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniProjectA_MobileApp.Views.BookDetailsPage"
+            xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+             xmlns:m="clr-namespace:UraniumUI.Icons.MaterialIcons;assembly=UraniumUI.Icons.MaterialIcons"
+             Title="BookDetailsPage">
+
+
+    <!--<ScrollView>
+        <VerticalStackLayout x:Name="DetailsLayout" Padding="20" Spacing="10">
+            <ActivityIndicator x:Name="LoadingIndicator" IsRunning="True" IsVisible="True" />
+        </VerticalStackLayout>
+    </ScrollView>-->
+    <ScrollView >
+        <VerticalStackLayout Padding="20"  Spacing="15" >
+            <Label Text="Book Details" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Border Stroke="Gray" StrokeThickness="1" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Padding="15" Spacing="10" HorizontalOptions="Center" >
+
+                    <material:TextField x:Name="Title" Text="{Binding Title}" Title="Title" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold" WidthRequest="300"/>
+                 
+
+                    <material:TextField x:Name="address" Text="{Binding Genre}" Title="Genre" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"    WidthRequest="300"/>
+                   
+
+                    <material:TextField x:Name="phonenumber" Text="{Binding ISBN}" Title="ISBN" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"  WidthRequest="300"/>
+                    
+
+                    <material:TextField x:Name="author" Text="{Binding Author}" Title="Author" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"   WidthRequest="300"/>
+
+                    <material:TextField x:Name="PDATE" Text="{Binding PublicationDate}" Title="Publication Date" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"   WidthRequest="300"/>
+
+                    <material:TextField x:Name="Edition" Text="{Binding Edition}" Title="Edition" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"   WidthRequest="300"/>
+
+                    <material:TextField x:Name="Publisher" Text="{Binding Publisher}" Title="Publisher" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"    WidthRequest="300"/>
+
+                    <material:TextField x:Name="Description" Text="{Binding Description}" Title="Description" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"   WidthRequest="300"/>
+                    <material:TextField x:Name="CopiesAvalable" IsReadOnly="True" Title="Available Copies" BorderColor="{StaticResource Primary}" TextColor="Black" FontAttributes="Bold"   WidthRequest="300"/>
+
+                    <HorizontalStackLayout Spacing="150">
+                        <Button  Clicked="OnSetReservationClicked" Text="Reserve Book" FontAttributes="Bold" BackgroundColor="SkyBlue" ></Button>
+                        <Button Text="Cancel" Clicked="OnCancelClicked" FontAttributes="Bold" BackgroundColor="SkyBlue" ></Button>
+                    </HorizontalStackLayout>
+                  
+
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+    
+</ContentPage>

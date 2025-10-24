@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniProjectA_MobileApp.Views.HomePage"
+             Title="HomePage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Card 1: Manage Profile -->
+            <Border Stroke="LightGray"
+        StrokeShape="RoundRectangle 15"
+        StrokeThickness="1"
+        BackgroundColor="SkyBlue"
+        Padding="20"
+        WidthRequest="250">
+
+                <Border.Shadow>
+                    <Shadow Brush="Black"
+                Offset="5,5"
+                Radius="10"
+                Opacity="0.4"/>
+                </Border.Shadow>
+
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Image Source="manageprofile.jpg" HeightRequest="80"/>
+                    <Label Text="Manage Profile" FontSize="16" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnManageProfileTapped"/>
+                </Border.GestureRecognizers>
+            </Border>
+
+            <!-- Card 2: View Books -->
+            <Border Stroke="LightGray"
+    StrokeShape="RoundRectangle 15"
+    StrokeThickness="1"
+    BackgroundColor="SkyBlue"
+    Padding="20"
+    WidthRequest="250">
+
+                <Border.Shadow>
+                    <Shadow Brush="Black"
+            Offset="5,5"
+            Radius="10"
+            Opacity="0.4"/>
+                </Border.Shadow>
+
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Image Source="viewbooks.png" HeightRequest="80"/>
+                    <Label Text="View Books" FontSize="16" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBooksTapped"/>
+                </Border.GestureRecognizers>
+            </Border>
+         
+                    <!-- Card 3: View Reservations -->
+        <Border Stroke="LightGray"
+    StrokeShape="RoundRectangle 15"
+    StrokeThickness="1"
+    BackgroundColor="SkyBlue"
+    Padding="20"
+    WidthRequest="250">
+
+            <Border.Shadow>
+                <Shadow Brush="Black"
+            Offset="5,5"
+            Radius="10"
+            Opacity="0.4"/>
+            </Border.Shadow>
+
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Image Source="viewreservations.png" HeightRequest="80"/>
+                <Label Text="View Reservations" FontSize="16" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnReservationsTapped"/>
+            </Border.GestureRecognizers>
+        </Border>
+
+            <!-- Card 4: View Loans -->
+            <Border Stroke="LightGray"
+StrokeShape="RoundRectangle 15"
+StrokeThickness="1"
+BackgroundColor="SkyBlue"
+Padding="20"
+WidthRequest="250">
+
+                <Border.Shadow>
+                    <Shadow Brush="Black"
+        Offset="5,5"
+        Radius="10"
+        Opacity="0.4"/>
+                </Border.Shadow>
+
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Image Source="viewloans.png" HeightRequest="80"/>
+                    <Label Text="View Loans" FontSize="16" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                </Border.GestureRecognizers>
+            </Border>
+
+            <!-- Card 5: View Fines -->
+            <Border Stroke="LightGray"
+StrokeShape="RoundRectangle 15"
+StrokeThickness="1"
+BackgroundColor="SkyBlue"
+Padding="20"
+WidthRequest="250">
+
+                <Border.Shadow>
+                    <Shadow Brush="Black"
+        Offset="5,5"
+        Radius="10"
+        Opacity="0.4"/>
+                </Border.Shadow>
+
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Image Source="viewfines.png" HeightRequest="80"/>
+                    <Label Text="View Fines" FontSize="16" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                </Border.GestureRecognizers>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+ 
+</ContentPage>

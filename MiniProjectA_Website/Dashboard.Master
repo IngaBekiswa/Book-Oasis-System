@@ -1,0 +1,334 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Dashboard.master.cs" Inherits="MiniProjectA_Website.Dashboard" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Guardian-Eye</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="../assets/css/styles.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+    
+    <style>
+        .theme-header, .theme-footer {
+            background-color: royalblue; /* Dark Navy */
+            color: white;
+            margin-top: 0px;
+            margin-left: 0px;
+            height: 80px;
+
+        }
+
+        body{
+            background-color: aliceblue;
+        }
+        
+
+        .theme-header a, .theme-footer a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .theme-header a:hover, .theme-footer a:hover {
+            color: royalblue;
+        }
+
+        .btn-primary, .btn-outline-primary {
+            background-color: royalblue;
+            border-color: royalblue;
+            width: 100%;
+            height: 45px;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: white;
+            border-color: royalblue;
+            color: royalblue;
+        }
+
+        /* Sidebar Styles */
+        .left-sidebar {
+            transition: all 0.3s ease;
+            background-color: white;
+            color: white;
+        }
+
+        .sidebar-nav ul li a {
+            color: white;
+            /*display: flex;
+            align-items: center;
+            padding: 10px;
+            text-decoration: none;*/
+        }
+
+        .sidebar-nav ul li a:hover {
+            background-color: royalblue;
+            color: white;
+        }
+
+        .sidebar-nav ul li i {
+            margin-right: 10px; 
+        }
+
+
+ 
+       .theme-header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 10px;
+        }
+
+        .navbar .navbar-nav .nav-link {
+            padding: 8px 15px;
+        }
+
+        @media (max-width: 992px) {
+            .navbar-collapse {
+                justify-content: space-between;
+            }
+
+            .left-sidebar {
+                width: 100%;
+                position: relative;
+            }
+
+            .collapsed-sidebar .left-sidebar {
+                width: 100%;
+            }
+
+            .collapsed-sidebar .body-wrapper {
+                margin-left: 0;
+            }
+        }
+
+        .logo{
+            border-radius: 47%;
+            width: 80px;
+            height: 65px;
+            margin-left: 50px;
+            margin-top: 10px;
+            margin-bottom:10px;
+            padding: 5px;
+            background-color: royalblue;
+            background-size: 0px 5px;
+        }
+
+        h4{
+            color: royalblue;
+            font-family: serif;
+            margin-inline-start: 20px;
+            margin-bottom: 10px;
+        }
+
+        h3{
+            color: white;
+            font-family: serif;
+
+        }
+
+       .title{
+           font-family: serif;
+           font-size: larger;
+       }
+
+       .text {
+            position: absolute;
+            left: 5%;
+            color: white;
+            padding: 50px;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+
+        h1{
+            color: white;
+            font-family: serif;
+            fill-opacity: 0;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+        <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+            data-sidebar-position="fixed" data-header-position="fixed">
+
+            <!-- Sidebar Start -->
+            <aside class="left-sidebar">
+                <div>
+                    <div class="brand-logo d-flex align-items-center justify-content-between">
+                        <a href="Home.aspx" class="text-nowrap logo-img">
+                            <%--<img src="img/logo.png" width="40" alt="Logo" class="logo"/>--%>
+                            <h4>BOOK-OASIS</h4>
+                        </a>
+                        <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
+                            <i class="ti ti-x fs-8"></i>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar navigation-->
+                    <nav class="sidebar-nav scroll-sidebar" data-simplebar="">
+                        <ul id="sidebarnav">
+                         <!--    <li class="sidebar-item" id="home" runat="server">
+                                <a class="sidebar-link" href="Home.aspx">
+                                    <i class="ti ti-layout-dashboard"></i>
+                                    <span class="hide-menu">Dashboard</span>
+                                </a>
+                            </li>-->
+                            <li class="sidebar-item" id="dashboard" runat="server">
+                                <a class="sidebar-link" href="HomeLogged.aspx">
+                                    <i class="ti ti-layout-dashboard"></i>
+                                    <span class="hide-menu">Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item" id="admin_board" runat="server">
+                                <a class="sidebar-link" href="HomeAdmin.aspx">
+                                    <i class="ti ti-layout-dashboard"></i>
+                                    <span class="hide-menu">Admin_Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item" id="profile" runat="server">
+                                <a class="sidebar-link" href="Profile.aspx">
+                                    <i class="fas fa-address-card"style="color: black"></i>
+                                    <span class="hide-menu">Profile</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item" id="viewBooks" runat="server">
+                                <a class="sidebar-link" href="ViewBooks.aspx">
+                                    <i class="fa-solid fa-book-open"style="color: black"></i>
+                                    <span class="hide-menu">View Books</span>
+                                </a>
+                            </li>
+
+           
+                          <li class="sidebar-item" id="reserve" runat="server">
+                            <a class="sidebar-link" href="ViewReservations.aspx">
+                            <i class="fas fa-book-bookmark"style="color: black"></i>
+                            <span class="hide-menu">Reservations</span>
+                            </a>
+                          </li>
+
+                            <li class="sidebar-item" id="viewLoans" runat="server">
+                                <a class="sidebar-link" href="ViewLoans.aspx">
+                                    <i class="fa-solid fa-clock"style="color: black"></i>
+                                    <span class="hide-menu">View Loans</span>
+                                </a>
+                            </li>
+                 
+                            <li class="sidebar-item" id="editBooks" runat="server">
+                                <a class="sidebar-link" href="ManageBooks.aspx">
+                                    <i class="fa-solid fa-list"></i>
+                                    <span class="hide-menu">Manage Books</span>
+                                </a>
+                           </li>
+                          <%--       <li class="sidebar-item" id="reserve" runat="server">
+                                 <a class="sidebar-link" href="ViewReservations.aspx">
+                                 <i class="fas fa-book-bookmark"style="color: black"></i>
+                                 <span class="hide-menu">Reservations</span>
+                                 </a>
+                              </li>--%>
+
+                            <li class="sidebar-item" id="borrowing" runat="server">
+                                <a class="sidebar-link" href="LoanManagement.aspx">
+                                    <i class="fa-solid fa-clock"style="color: black"></i>
+                                    <span class="hide-menu">Borrowing & Returns</span>
+                                </a>
+                            </li>
+                             <%--  <li class="sidebar-item" id="reserve" runat="server">
+                              <a class="sidebar-link" href="ViewReservations.aspx">
+                                   <i class="fas fa-book-bookmark"style="color: black"></i>
+                                  <span class="hide-menu">Reservations</span>
+                                </a>
+                            </li>--%>
+                          <li class="sidebar-item" id="fines" runat="server">
+                              <a class="sidebar-link" href="FinePayments.aspx">
+                              <i class="fas fa-credit-card"style="color: black"></i>
+                              <span class="hide-menu">Fines & Payments</span>
+                              </a>
+                          </li>
+                          <li class="sidebar-item" id="overdues" runat="server">
+                              <a class="sidebar-link" href="OverDueLoans.aspx">
+                               <i class="fas fa-credit-card"style="color: black"></i>
+                              <span class="hide-menu">Fines & Overdues</span>
+                              </a>
+                         </li>
+                          <li class="sidebar-item" id="avalableBooks" runat="server">
+                              <a class="sidebar-link" href="AvailableBooks.aspx">
+                               <i class="fa-solid fa-book-open"style="color: black"></i>
+                              <span class="hide-menu">Available Books</span>
+                              </a>
+                          </li>
+                              <li class="sidebar-item" id="usage" runat="server">
+                                <a class="sidebar-link" href="UsageReports.aspx">
+                                <i class="fa-solid fa-arrow-trend-up" style="color: black"></i>
+                                <span class="hide-menu">Usage Stats</span>
+                                 </a>
+                             </li>
+                          <li class="sidebar-item" id="Notifications" runat="server">
+                           <a class="sidebar-link" href="ViewNotifications.aspx">
+                          <i class="fa-solid fa-bell"style="color: black"></i>
+                          <span class="hide-menu">Notifications</span>
+                             </a>
+                         </li>
+                               <li class="sidebar-item" id="reports" runat="server">
+                                 <a class="sidebar-link" href="Reports.aspx">
+                                 <i class="fa-solid fa-bell"style="color: black"></i>
+                                 <span class="hide-menu">Reports</span>
+                                 </a>
+                              </li>
+                            <li class="sidebar-item" id="logout" runat="server" >
+                              <a class="sidebar-link" href="Logout.aspx">
+                              <i class="ti ti-user-plus"></i>
+                              <span class="hide-menu">Log Out</span>
+                              </a>
+                          </li>
+                  
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+            <!-- Sidebar End -->
+
+            <!-- Main Wrapper Start -->
+            <div class="body-wrapper">
+
+                
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+
+            </div>
+
+        </div>
+
+
+        <script src="../assets/libs/jquery/dist/jquery.min.js"></script>
+        <script src="../assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="../assets/js/sidebarmenu.js"></script>
+        <script src="../assets/js/app.min.js"></script>
+        <script src="../assets/libs/simplebar/dist/simplebar.js"></script>
+        
+        <script>
+            // Toggle Sidebar
+            document.getElementById("sidebarCollapse").addEventListener("click", function () {
+                document.body.classList.toggle("collapsed-sidebar");
+            });
+
+            // Toggle Header Collapse
+            document.getElementById("headerCollapse").addEventListener("click", function () {
+                document.body.classList.toggle("collapsed-sidebar");
+            });
+
+           
+        </script>
+    </form>
+</body>
+</html>

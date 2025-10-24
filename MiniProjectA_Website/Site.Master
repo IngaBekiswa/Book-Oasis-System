@@ -1,0 +1,144 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="MiniProjectA_Website.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%: Page.Title %> - Library Management Website</title>
+
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link href="<%= ResolveUrl("~/css/bootstrap.min.css") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/css/style.css") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/css/font-awesome.css") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/css/animate.css") %>" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+
+    <!-- Support for old IE -->
+    <!--[if lt IE 9]>
+        <script src="<%= ResolveUrl("~/js/respond-1.1.0.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/js/html5shiv.js") %>"></script>
+        <script src="<%= ResolveUrl("~/js/html5element.js") %>"></script>
+    <![endif]-->
+
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body>
+    <form runat="server">
+        <!-- HEADER -->
+        <header id="header_wrapper">
+            <div class="container">
+                <div class="header_box">
+                    <div class="logo">
+
+                       
+                        <%--<a runat="server" href="HomePage.aspx"><img src="img/logo.png" alt="logo"  ></a> --%>
+                    </div>
+                    <nav class="navbar navbar-inverse" role="navigation">
+                        <div class="navbar-header">
+                            <button type="button" id="nav-toggle" class="navbar-toggle" data-toggle="collapse" data-target="#main-nav">
+                                <span class="sr-only">Toggle navigation</span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </button>
+                        </div>
+                        <div id="main-nav" class="collapse navbar-collapse navStyle">
+                        
+                      <ul class="nav navbar-nav" id="mainNav" >
+                             <%-- <li class="active"><a runat="server" href="HomePage.aspx">Home</a></li>--%>
+                               <li><a runat="server" href="HomePage.aspx">Home</a></li>
+                              <li><a runat="server" href="AboutUs.aspx">About Us</a></li>
+                                <li><a runat="server" href="Services.aspx">Books</a></li>
+                              <%-- <li><a runat="server" href="~/Portfolio.aspx">Portfolio</a></li>--%>
+                           <%-- <li><a runat="server" href="Sponsors.aspx">Sponsors</a></li>--%>
+                               <%-- <li><a runat="server" href="~/Team.aspx">Team</a></li>--%>
+                               <li><a runat="server" href="ContactUs.aspx">Contact</a></li>
+                          <%--<li><a runat="server" href="LoginPage.aspx">Login</a></li>--%>
+                           
+  
+                     <%--         <li><a href="Login.aspx" class="btn btn-outline-primary">Login</a></li>
+    <li><a href="Register.aspx" class="btn btn-primary">Create Account</a></li>--%>
+                            </ul>
+
+    
+   
+                        </div>
+                    </nav>
+                </div>
+            </div>\
+           
+        </header>
+
+        <!-- MAIN CONTENT PLACEHOLDER -->
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+
+        <!-- FOOTER -->
+<%--        <footer class="footer_wrapper">
+            <div class="container">
+                <section class="page_section contact">
+                    <div class="contact_section">
+                        <h2>Contact Us</h2>
+                        <div class="row">
+                            <div class="col-lg-4">Address info here</div>
+                            <div class="col-lg-4">Phone/Email here</div>
+                            <div class="col-lg-4">Other details here</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <div class="container">
+                <div class="footer_bottom">
+                    <span>&copy; <%: DateTime.Now.Year %> - Template by <a href="http://webthemez.com">WebThemez.com</a>.</span>
+                </div>
+            </div>
+        </footer>--%>
+
+            <!--Footer-->
+<%--    <footer class="footer_wrapper" id="thecontact">
+        <div class="container">
+            <section class="page_section contact" id="contact">
+                <div class="contact_section">
+                    <h2>Contact Us</h2>
+                    <div class="row">
+                        <div class="col-lg-4"></div>
+                        <div class="col-lg-4"></div>
+                        <div class="col-lg-4"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 wow fadeInLeft delay-06s">
+                        <div class="form">
+                            <input class="input-text" type="text" value="Your Name *">
+                            <input class="input-text" type="text" value="Your E-mail *">
+                            <textarea class="input-text text-area">Your Message *</textarea>
+                            <input class="input-btn" type="submit" value="send message">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="container">
+            <div class="footer_bottom">
+                <span>Copyright &copy; 2014, Template by <a href="http://webthemez.com">WebThemez.com</a>.</span>
+            </div>
+        </div>
+    </footer>--%>
+
+
+    </form>
+
+    <!-- Scripts -->
+    <script src="<%= ResolveUrl("~/js/jquery-1.11.0.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/js/bootstrap.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/js/jquery-scrolltofixed.js") %>"></script>
+    <script src="<%= ResolveUrl("~/js/jquery.nav.js") %>"></script>
+    <script src="<%= ResolveUrl("~/js/jquery.easing.1.3.js") %>"></script>
+    <script src="<%= ResolveUrl("~/js/jquery.isotope.js") %>"></script>
+    <script src="<%= ResolveUrl("~/js/wow.js") %>"></script>
+    <script src="<%= ResolveUrl("~/js/custom.js") %>"></script>
+    
+</body>
+</html>
